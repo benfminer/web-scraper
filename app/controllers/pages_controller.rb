@@ -65,6 +65,6 @@ class PagesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def page_params
-      params.expect(page: [ :url, :check_type, :selector, :match_text ])
+      params.expect(page: [ :name, :url, :check_type, :selector, :match_text ])
     end
 end

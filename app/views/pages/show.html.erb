@@ -2,7 +2,7 @@
 
 <%= render @page %>
 
-<div>
+<div class="mb-5">
   <%= link_to "Edit this page", edit_page_path(@page) %> |
   <%= link_to "Back to pages", pages_path %>
 
@@ -10,5 +10,5 @@
   <%= button_to "Run", page_checks_path(@page) %>
 </div>
 
-<h4>Results</h4>
-<%= render @page.results.order(created_at: :desc) %>
+<h4 class="text-2xl font-bold mb-4">Results</h4>
+<%= render @page.results.order(created_at: :desc), class:"p-2" %>

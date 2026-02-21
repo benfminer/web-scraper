@@ -10,11 +10,12 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_13_173008) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_21_002343) do
   create_table "pages", force: :cascade do |t|
     t.string "check_type"
     t.datetime "created_at", null: false
     t.string "match_text"
+    t.string "name"
     t.string "selector"
     t.datetime "updated_at", null: false
     t.string "url"
