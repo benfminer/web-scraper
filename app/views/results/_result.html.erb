@@ -1,4 +1,17 @@
-<%= tag.div id: dom_id(result) do %>
-    <div><%= result.success? ? "Success" : "Fail" %></div>
-    <div><%= result.created_at %></div>
+<%= tag.div id: dom_id(result), class: "flex gap-4 items-center" do %>
+    <div class="w-24 flex gap-1 items-center font-medium" >
+        <% if result.success? %>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-4 text-green-500">
+            <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+            </svg>
+            Success
+        <% else %>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4 text-gray-300">
+            <path fill-rule="evenodd" d="M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14Zm2.78-4.22a.75.75 0 0 1-1.06 0L8 9.06l-1.72 1.72a.75.75 0 1 1-1.06-1.06L6.94 8 5.22 6.28a.75.75 0 0 1 1.06-1.06L8 6.94l1.72-1.72a.75.75 0 1 1 1.06 1.06L9.06 8l1.72 1.72a.75.75 0 0 1 0 1.06Z" clip-rule="evenodd" />
+            </svg>
+            Fail
+        <% end %>
+    </div>
+    <div class=" text-xs text-gray-700"><%= time_ago_in_words(result.created_at).upcase_first %> ago</div>
 <% end %>
+
